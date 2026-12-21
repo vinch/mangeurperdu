@@ -167,14 +167,14 @@
     flex-direction: column;
     justify-content: center;
     align-self: stretch;
-    padding-bottom: 3rem;
+    padding-bottom: 2.5rem;
     color: var(--mp-ink);
   }
 
   .book-hero-copy h1 {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.6rem;
     font-family: var(--mp-font-sans);
-    font-size: clamp(2.4rem, 4.6vw, 4rem);
+    font-size: clamp(2.4rem, 4.2vw, 3.6rem);
     font-weight: 750;
     line-height: 1;
     letter-spacing: -0.045em;
@@ -182,7 +182,7 @@
   }
 
   .subtitle {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.25rem;
     max-width: 24ch;
     font-size: clamp(1.25rem, 2vw, 1.6rem);
     font-weight: 600;
@@ -203,7 +203,7 @@
   }
 
   .publisher {
-    margin: 2rem 0 0;
+    margin: 1.5rem 0 0;
   }
 
   .publisher-link {
@@ -234,7 +234,7 @@
   }
 
   .lead {
-    margin: 0 0 1.75rem;
+    margin: 0 0 1.5rem;
     max-width: 40ch;
     font-size: 1.1rem;
     line-height: 1.65;
@@ -262,7 +262,7 @@
       0 2px 4px rgba(40, 28, 14, 0.12),
       0 40px 70px -20px rgba(40, 28, 14, 0.5);
     /* Le livre déborde dans la section sombre en dessous */
-    margin-bottom: -10rem;
+    margin-bottom: -9rem;
   }
 
   /* —— Bandeau sombre : inscription —— */
