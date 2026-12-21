@@ -9,7 +9,7 @@
   <title>À propos — Mangeur Perdu</title>
   <meta
     name="description"
-    content="Vincent Battaglia : informaticien de formation, entrepreneur tech, auteur de Mangeur Perdu (mars 2027, Thierry Souccar Éditions)."
+    content="Vincent Battaglia : informaticien de formation, entrepreneur tech, auteur de « L’homme qui ne savait plus manger » (mars 2027, Thierry Souccar Éditions)."
   />
 </svelte:head>
 

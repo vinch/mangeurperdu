@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import CrossfadeImages from "$lib/components/CrossfadeImages.svelte";
   import EmailLink from "$lib/components/EmailLink.svelte";
-  import { BOOK_RELEASE_ABOUT } from "$lib/book";
+  import { BOOK_RELEASE_ABOUT, BOOK_TITLE } from "$lib/book";
   import type {
     ConferenceItem,
     ConferencesPayload,
@@ -166,7 +166,7 @@ Merci !`;
       <h1>Conférences</h1>
       <p>
         Je donne des conférences pour expliquer les idées au cœur du livre
-        <em>Mangeur Perdu</em> (à paraître {BOOK_RELEASE_ABOUT}) et partager une
+        <em>{BOOK_TITLE}</em> (à paraître {BOOK_RELEASE_ABOUT}) et partager une
         lecture claire de notre rapport moderne à l’alimentation.
       </p>
     </div>

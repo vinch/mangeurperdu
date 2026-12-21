@@ -1,7 +1,13 @@
 <script>
   import HeroCarousel from "$lib/components/HeroCarousel.svelte";
   import InstagramFeed from "$lib/components/InstagramFeed.svelte";
-  import { BOOK_RELEASE_MONTH, BOOK_RELEASE_TAGLINE } from "$lib/book";
+  import {
+    BOOK_COVER_ALT,
+    BOOK_RELEASE_MONTH,
+    BOOK_RELEASE_TAGLINE,
+    BOOK_SUBTITLE,
+    BOOK_TITLE,
+  } from "$lib/book";
 
   let { data } = $props();
 
@@ -9,15 +15,15 @@
     {
       id: "book",
       eyebrow: `Le livre · ${BOOK_RELEASE_MONTH}`,
-      title: "Mangeur Perdu",
-      subtitle: "Pourquoi on ne sait plus comment manger",
+      title: BOOK_TITLE,
+      subtitle: BOOK_SUBTITLE,
       body: BOOK_RELEASE_TAGLINE,
       ctaLabel: "Découvrir le livre",
       ctaHref: "/livre",
       theme: "warm",
       tone: "dark",
-      imageSrc: "/cover-3d.png",
-      imageAlt: "Couverture du livre Mangeur Perdu",
+      imageSrc: "/cover-3d.webp",
+      imageAlt: BOOK_COVER_ALT,
     },
     {
       id: "rebel-food",
