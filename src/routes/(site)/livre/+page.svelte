@@ -1,6 +1,7 @@
 <script>
   import BookNotifyForm from "$lib/components/BookNotifyForm.svelte";
   import {
+    BOOK_COVER_ALT,
     BOOK_META_DESCRIPTION,
     BOOK_PUBLISHER,
     BOOK_PUBLISHER_LOGO,
@@ -8,27 +9,29 @@
     BOOK_RELEASE_FULL,
     BOOK_RELEASE_MONTH,
     BOOK_RELEASE_SHORT,
+    BOOK_SUBTITLE,
+    BOOK_TITLE,
   } from "$lib/book";
 </script>
 
 <svelte:head>
-  <title>Mangeur Perdu — Le livre</title>
+  <title>{BOOK_TITLE} — Le livre de Mangeur Perdu</title>
   <meta name="description" content={BOOK_META_DESCRIPTION} />
-  <meta property="og:title" content="Mangeur Perdu — Le livre" />
+  <meta property="og:title" content="{BOOK_TITLE} — Le livre de Mangeur Perdu" />
   <meta
     property="og:description"
     content="Nous n’avons jamais eu autant d’informations sur l’alimentation. Et pourtant, nous n’avons jamais été aussi perdus. {BOOK_RELEASE_FULL}."
   />
-  <meta property="og:image" content="https://mangeurperdu.com/social.jpg" />
+  <meta property="og:image" content="https://mangeurperdu.com/social-livre.jpg" />
 </svelte:head>
 
 <div class="book-page">
   <section class="book-hero">
     <div class="book-hero-inner site-container">
       <div class="book-hero-copy">
-        <p class="mp-eyebrow">Le livre</p>
-        <h1>Mangeur Perdu</h1>
-        <p class="subtitle">Pourquoi on ne sait plus comment manger</p>
+        <p class="mp-eyebrow">Le livre de Mangeur Perdu</p>
+        <h1>{BOOK_TITLE}</h1>
+        <p class="subtitle">{BOOK_SUBTITLE}</p>
         <p class="lead">
           Nous n’avons jamais eu autant d’informations sur l’alimentation. Et
           pourtant, nous n’avons jamais été aussi perdus. Un retour au bon sens,
@@ -58,10 +61,10 @@
 
       <div class="book-hero-visual">
         <img
-          src="/cover-flat.png"
-          alt="Couverture du livre Mangeur Perdu"
-          width="520"
-          height="640"
+          src="/cover-flat.jpg"
+          alt={BOOK_COVER_ALT}
+          width="1000"
+          height="1464"
         />
       </div>
     </div>
@@ -83,7 +86,7 @@
   <section class="book-about">
     <div class="book-about-inner site-container">
       <div class="book-about-visual">
-        <img src="/cover-3d.png" alt="" aria-hidden="true" loading="lazy" />
+        <img src="/cover-3d.webp" alt="" aria-hidden="true" loading="lazy" />
       </div>
       <div class="book-about-copy">
         <p class="mp-eyebrow">Présentation</p>
@@ -95,7 +98,7 @@
           certaine&nbsp;: nous ne savons plus comment manger.
         </p>
         <p>
-          Dans <em>Mangeur Perdu</em>, Vincent Battaglia propose une autre
+          Dans <em>{BOOK_TITLE}</em>, Vincent Battaglia propose une autre
           approche. Pas un énième plan alimentaire, ni une méthode miracle, mais
           une tentative de retour au bon sens.
         </p>
@@ -164,23 +167,24 @@
     flex-direction: column;
     justify-content: center;
     align-self: stretch;
-    padding-bottom: 3rem;
+    padding-bottom: 2.5rem;
     color: var(--mp-ink);
   }
 
   .book-hero-copy h1 {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.6rem;
     font-family: var(--mp-font-sans);
-    font-size: clamp(3rem, 6vw, 5rem);
+    font-size: clamp(2.4rem, 4.2vw, 3.6rem);
     font-weight: 750;
-    line-height: 0.98;
-    letter-spacing: -0.05em;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
   }
 
   .subtitle {
-    margin: 0 0 1.5rem;
-    max-width: 18ch;
-    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    margin: 0 0 1.25rem;
+    max-width: 24ch;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.03em;
@@ -199,7 +203,7 @@
   }
 
   .publisher {
-    margin: 2rem 0 0;
+    margin: 1.5rem 0 0;
   }
 
   .publisher-link {
@@ -230,7 +234,7 @@
   }
 
   .lead {
-    margin: 0 0 1.75rem;
+    margin: 0 0 1.5rem;
     max-width: 40ch;
     font-size: 1.1rem;
     line-height: 1.65;
@@ -258,7 +262,7 @@
       0 2px 4px rgba(40, 28, 14, 0.12),
       0 40px 70px -20px rgba(40, 28, 14, 0.5);
     /* Le livre déborde dans la section sombre en dessous */
-    margin-bottom: -10rem;
+    margin-bottom: -9rem;
   }
 
   /* —— Bandeau sombre : inscription —— */
