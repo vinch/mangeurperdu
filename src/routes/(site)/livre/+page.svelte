@@ -3,6 +3,7 @@
   import {
     BOOK_COVER_ALT,
     BOOK_META_DESCRIPTION,
+    BOOK_PREORDER_URL,
     BOOK_PUBLISHER,
     BOOK_PUBLISHER_LOGO,
     BOOK_PUBLISHER_URL,
@@ -37,10 +38,18 @@
           pourtant, nous n’avons jamais été aussi perdus. Un retour au bon sens,
           loin des injonctions contradictoires.
         </p>
-        <p class="availability">
-          <span class="availability-mark" aria-hidden="true"></span>
-          {BOOK_RELEASE_SHORT}
-        </p>
+        <div class="book-actions">
+          <a
+            class="btn-dark-lg"
+            href={BOOK_PREORDER_URL}
+            target="_blank"
+            rel="noopener noreferrer">Précommander sur Amazon</a
+          >
+          <p class="availability">
+            <span class="availability-mark" aria-hidden="true"></span>
+            {BOOK_RELEASE_SHORT}
+          </p>
+        </div>
         <p class="publisher">
           <a
             class="publisher-link"
@@ -167,7 +176,7 @@
     flex-direction: column;
     justify-content: center;
     align-self: stretch;
-    padding-bottom: 2.5rem;
+    padding-bottom: 1.6rem;
     color: var(--mp-ink);
   }
 
@@ -192,11 +201,18 @@
     text-wrap: balance;
   }
 
+  .book-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
   .availability {
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    margin: 0.35rem 0 0;
+    margin: 0;
     font-size: 1rem;
     font-weight: 650;
     color: var(--mp-ink);

@@ -4,6 +4,7 @@ export const BOOK_RELEASE_MONTH = "mars 2027";
 export const BOOK_PUBLISHER = "Thierry Souccar Éditions";
 export const BOOK_PUBLISHER_URL = "https://www.thierrysouccar.com";
 export const BOOK_PUBLISHER_LOGO = "/logo-souccar.png";
+export const BOOK_PREORDER_URL = "https://www.amazon.fr/dp/2488896454/";
 
 export const BOOK_COVER_ALT = `Couverture du livre « ${BOOK_TITLE} » de Vincent Battaglia`;
 
