@@ -4,7 +4,34 @@ export const BOOK_RELEASE_MONTH = "mars 2027";
 export const BOOK_PUBLISHER = "Thierry Souccar Éditions";
 export const BOOK_PUBLISHER_URL = "https://www.thierrysouccar.com";
 export const BOOK_PUBLISHER_LOGO = "/logo-souccar.png";
-export const BOOK_PREORDER_URL = "https://www.amazon.fr/dp/2488896454/";
+
+const BOOK_ASIN = "2488896454";
+const amazon = (domain: string) => `https://www.${domain}/dp/${BOOK_ASIN}/`;
+
+/**
+ * Amazon où le livre est précommandable, par pays du visiteur (code ISO).
+ * Vérifié le 2026-12-21. Pas de fiche commandable sur amazon.com (US),
+ * .co.uk, .nl, .pl, .ae, .sa, .com.br, .co.jp, .com.au, .in, .com.mx,
+ * .com.tr, .eg : ces pays et tous les autres tombent sur amazon.fr,
+ * qui livre à l’international.
+ */
+export const BOOK_AMAZON_DEFAULT = amazon("amazon.fr");
+export const BOOK_AMAZON_BY_COUNTRY: Record<string, string> = {
+  FR: amazon("amazon.fr"),
+  BE: amazon("amazon.com.be"),
+  CA: amazon("amazon.ca"),
+  DE: amazon("amazon.de"),
+  AT: amazon("amazon.de"),
+  IT: amazon("amazon.it"),
+  ES: amazon("amazon.es"),
+  IE: amazon("amazon.ie"),
+  SE: amazon("amazon.se"),
+  SG: amazon("amazon.sg"),
+  ZA: amazon("amazon.co.za"),
+};
+
+/** Redirige vers l’Amazon du pays du visiteur (voir livre/precommander). */
+export const BOOK_PREORDER_URL = "/livre/precommander";
 
 export const BOOK_COVER_ALT = `Couverture du livre « ${BOOK_TITLE} » de Vincent Battaglia`;
 
