@@ -10,9 +10,9 @@
     BOOK_PUBLISHER,
     BOOK_PUBLISHER_LOGO,
     BOOK_PUBLISHER_URL,
+    BOOK_RELEASE_DATE,
     BOOK_RELEASE_FULL,
     BOOK_RELEASE_ISO,
-    BOOK_RELEASE_MONTH,
     BOOK_RELEASE_SHORT,
     BOOK_SUBTITLE,
     BOOK_TITLE,
@@ -144,7 +144,7 @@
         <dl class="book-facts">
           <div>
             <dt>Parution</dt>
-            <dd>{BOOK_RELEASE_MONTH}</dd>
+            <dd>{BOOK_RELEASE_DATE}</dd>
           </div>
           <div>
             <dt>Éditeur</dt>
