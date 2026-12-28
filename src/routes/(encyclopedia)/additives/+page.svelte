@@ -1,22 +1,22 @@
 <script lang="ts">
   import { untrack } from "svelte";
-  import { replaceState } from "$app/navigation";
+  import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import EmailLink from "$lib/components/EmailLink.svelte";
-  import RiskBadge from "$lib/components/additives/RiskBadge.svelte";
-  import { filterAdditives } from "$lib/additives/filter";
+  import EmailLink from "#lib/components/EmailLink.svelte";
+  import RiskBadge from "#lib/components/additives/RiskBadge.svelte";
+  import { filterAdditives } from "#lib/additives/filter.js";
   import {
     categoryLabel,
     RISK_LEVELS,
     RISK_LONG_LABELS,
     RISK_SHORT_LABELS,
-  } from "$lib/additives/labels";
-  import type { AdditivesListingPageData, RiskLevel } from "$lib/types/additives";
+  } from "#lib/additives/labels.js";
+  import type { AdditivesListingPageData, RiskLevel } from "#lib/types/additives.js";
 
   let { data }: { data: AdditivesListingPageData } = $props();
 
   // Pilotés par les champs ; réinitialisés depuis l'URL à chaque vraie
-  // navigation (replaceState ne relance pas le load, donc pas de boucle).
+  // navigation (goto « shallow » ne relance pas le load, donc pas de boucle).
   let search = $state(untrack(() => data.search));
   let category = $state(untrack(() => data.category));
   let risk = $state<RiskLevel | "">(untrack(() => data.risk));
@@ -43,7 +43,7 @@
   const hasFilters = $derived(Boolean(search.trim() || category || risk));
 
   function syncUrl() {
-    const url = new URL(page.url);
+    const url = new URL(page.url.href);
     const params: [string, string][] = [
       ["q", search.trim()],
       ["category", category],
@@ -53,7 +53,9 @@
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
-    if (url.search !== page.url.search) replaceState(url, {});
+    if (url.search !== page.url.search) {
+      void goto(url, { shallow: true, replace: true });
+    }
   }
 
   function setRisk(event: MouseEvent, level: RiskLevel | "") {

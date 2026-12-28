@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { categoryLabel } from "$lib/additives/labels";
+  import { categoryLabel } from "#lib/additives/labels.js";
 
   let { category }: { category: string } = $props();
 </script>

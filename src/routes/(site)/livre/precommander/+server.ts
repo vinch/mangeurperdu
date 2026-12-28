@@ -1,5 +1,5 @@
 import { redirect } from "@sveltejs/kit";
-import { BOOK_AMAZON_BY_COUNTRY, BOOK_AMAZON_DEFAULT } from "$lib/book";
+import { BOOK_AMAZON_BY_COUNTRY, BOOK_AMAZON_DEFAULT } from "#lib/book.js";
 import type { RequestHandler } from "./$types";
 
 export const prerender = false;
@@ -10,5 +10,7 @@ export const GET: RequestHandler = ({ request, setHeaders }) => {
   const country = request.headers.get("x-vercel-ip-country")?.toUpperCase() ?? "";
   // La réponse dépend du visiteur : ne pas la mettre en cache.
   setHeaders({ "cache-control": "private, no-store" });
-  redirect(302, BOOK_AMAZON_BY_COUNTRY[country] ?? BOOK_AMAZON_DEFAULT);
+  redirect(302, BOOK_AMAZON_BY_COUNTRY[country] ?? BOOK_AMAZON_DEFAULT, {
+    external: true,
+  });
 };

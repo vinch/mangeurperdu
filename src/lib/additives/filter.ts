@@ -1,4 +1,4 @@
-import type { AdditiveListItem, RiskLevel } from "$lib/types/additives";
+import type { AdditiveListItem, RiskLevel } from "#lib/types/additives.js";
 
 /** Minuscules, sans accents, espaces normalisés. */
 export function normalizeText(value: string): string {

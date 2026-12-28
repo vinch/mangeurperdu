@@ -1,10 +1,10 @@
-import { env } from "$env/dynamic/private";
+import { BEHOLD_FEED_URL } from "$app/env/private";
 import {
   beholdFeedUrl,
   instagramHandle,
   instagramProfileUrl,
-} from "$lib/instagram/config";
-import type { InstagramPost } from "$lib/types/instagram";
+} from "#lib/instagram/config.js";
+import type { InstagramPost } from "#lib/types/instagram.js";
 
 type BeholdSizedImage = {
   width: number;
@@ -38,7 +38,7 @@ type BeholdFeed = {
 };
 
 function feedUrl(): string {
-  return env.BEHOLD_FEED_URL?.trim() || beholdFeedUrl;
+  return BEHOLD_FEED_URL?.trim() || beholdFeedUrl;
 }
 
 function pickSizedMediaUrl(post: BeholdPost): string | null {

@@ -1,5 +1,5 @@
 <script>
-  import BookNotifyForm from "$lib/components/BookNotifyForm.svelte";
+  import BookNotifyForm from "#lib/components/BookNotifyForm.svelte";
   import {
     BOOK_COVER_ALT,
     BOOK_META_DESCRIPTION,
@@ -12,7 +12,7 @@
     BOOK_RELEASE_SHORT,
     BOOK_SUBTITLE,
     BOOK_TITLE,
-  } from "$lib/book";
+  } from "#lib/book.js";
 </script>
 
 <svelte:head>

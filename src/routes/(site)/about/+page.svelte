@@ -1,6 +1,6 @@
 <script lang="ts">
-  import EmailLink from "$lib/components/EmailLink.svelte";
-  import { BOOK_RELEASE_ABOUT, BOOK_TITLE } from "$lib/book";
+  import EmailLink from "#lib/components/EmailLink.svelte";
+  import { BOOK_RELEASE_ABOUT, BOOK_TITLE } from "#lib/book.js";
 
   const contactSubject = "Contact — Mangeur Perdu";
 </script>

@@ -26,7 +26,7 @@
 
   import type { Snippet } from "svelte";
   import { tick } from "svelte";
-  import CrossfadeImages from "$lib/components/CrossfadeImages.svelte";
+  import CrossfadeImages from "#lib/components/CrossfadeImages.svelte";
 
   function slideTone(slide: HeroSlide): "light" | "dark" {
     if (slide.tone) return slide.tone;

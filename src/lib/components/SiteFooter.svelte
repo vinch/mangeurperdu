@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BOOK_RELEASE_FULL } from "$lib/book";
+  import { BOOK_RELEASE_FULL } from "#lib/book.js";
 
   const currentYear = new Date().getFullYear();
 

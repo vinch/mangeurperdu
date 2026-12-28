@@ -1,5 +1,5 @@
-import { getSupabaseServer } from "$lib/server/supabase";
-import type { ConferenceItem, ConferencesPayload } from "$lib/types/conference";
+import { getSupabaseServer } from "#lib/server/supabase.js";
+import type { ConferenceItem, ConferencesPayload } from "#lib/types/conference.js";
 
 export async function loadConferences(): Promise<ConferencesPayload> {
   const supabaseServer = getSupabaseServer();

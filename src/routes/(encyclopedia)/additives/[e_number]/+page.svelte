@@ -1,8 +1,8 @@
 <script lang="ts">
-  import CategoryBadge from "$lib/components/additives/CategoryBadge.svelte";
-  import RiskBadge from "$lib/components/additives/RiskBadge.svelte";
-  import { categoryLabel, languageLabel, originLabel } from "$lib/additives/labels";
-  import type { AdditiveDetailPageData, AdditiveStudy } from "$lib/types/additives";
+  import CategoryBadge from "#lib/components/additives/CategoryBadge.svelte";
+  import RiskBadge from "#lib/components/additives/RiskBadge.svelte";
+  import { categoryLabel, languageLabel, originLabel } from "#lib/additives/labels.js";
+  import type { AdditiveDetailPageData, AdditiveStudy } from "#lib/types/additives.js";
 
   let { data }: { data: AdditiveDetailPageData } = $props();
 

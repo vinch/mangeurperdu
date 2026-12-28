@@ -1,6 +1,6 @@
 import { error, redirect } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
-import { getSupabaseServer } from "$lib/server/supabase";
+import { getSupabaseServer } from "#lib/server/supabase.js";
 import {
   getAdditiveByENumber,
   getAdditiveFoodUsage,
@@ -9,7 +9,7 @@ import {
   getAdditives,
   getAdditiveStudies,
   normalizeENumber,
-} from "$lib/server/additives";
+} from "#lib/server/additives.js";
 
 export const prerender = false;
 

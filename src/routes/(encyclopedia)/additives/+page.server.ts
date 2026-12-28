@@ -1,7 +1,7 @@
 import type { PageServerLoad } from "./$types";
-import { getSupabaseServer } from "$lib/server/supabase";
-import { getAdditives } from "$lib/server/additives";
-import { categoryLabel, isRiskLevel } from "$lib/additives/labels";
+import { getSupabaseServer } from "#lib/server/supabase.js";
+import { getAdditives } from "#lib/server/additives.js";
+import { categoryLabel, isRiskLevel } from "#lib/additives/labels.js";
 
 export const prerender = false;
 

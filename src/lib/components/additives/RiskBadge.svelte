@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { RiskLevel } from "$lib/types/additives";
-  import { RISK_LONG_LABELS, RISK_SHORT_LABELS } from "$lib/additives/labels";
+  import type { RiskLevel } from "#lib/types/additives.js";
+  import { RISK_LONG_LABELS, RISK_SHORT_LABELS } from "#lib/additives/labels.js";
 
   let {
     level,

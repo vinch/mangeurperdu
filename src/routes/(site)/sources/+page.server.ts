@@ -1,5 +1,5 @@
 import type { PageServerLoad } from "./$types";
-import { getSupabaseServer } from "$lib/server/supabase";
+import { getSupabaseServer } from "#lib/server/supabase.js";
 
 export const prerender = false;
 

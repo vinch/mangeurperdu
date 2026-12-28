@@ -7,9 +7,9 @@ import type {
   AdditiveRiskAssessment,
   AdditiveStudy,
   RiskLevel,
-} from "$lib/types/additives";
-import { categoryLabel } from "$lib/additives/labels";
-import { normalizeText } from "$lib/additives/filter";
+} from "#lib/types/additives.js";
+import { categoryLabel } from "#lib/additives/labels.js";
+import { normalizeText } from "#lib/additives/filter.js";
 
 const LIST_SELECT = `
   id,
