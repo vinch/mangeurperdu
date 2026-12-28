@@ -1,6 +1,6 @@
 <script lang="ts">
-  import FeaturedSelectionIntro from "$lib/components/featured-selection/FeaturedSelectionIntro.svelte";
-  import EmailLink from "$lib/components/EmailLink.svelte";
+  import FeaturedSelectionIntro from "#lib/components/featured-selection/FeaturedSelectionIntro.svelte";
+  import EmailLink from "#lib/components/EmailLink.svelte";
 
   const collabSubject = "Proposition de collaboration — Mangeur Perdu";
   const collabBody = `Bonjour,\n\nMarque / produit :\nCatégorie :\nPays :\nLien(s) :\n\nEn 3 lignes : pourquoi c’est une alternative solide dans une catégorie dominée par l’ultra-transformé, et en quoi la composition reste saine (NOVA 3 au maximum) :\n\nInfos utiles (ingrédients, valeurs nutritionnelles, formats, disponibilité) :\n\nMerci,`;

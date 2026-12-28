@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { InstagramPost } from "$lib/types/instagram";
-  import { instagramHandle, instagramProfileUrl } from "$lib/instagram/config";
+  import type { InstagramPost } from "#lib/types/instagram.js";
+  import { instagramHandle, instagramProfileUrl } from "#lib/instagram/config.js";
 
   let {
     posts = [],

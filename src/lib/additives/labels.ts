@@ -1,4 +1,4 @@
-import type { RiskLevel } from "$lib/types/additives";
+import type { RiskLevel } from "#lib/types/additives.js";
 
 /** Catégories techniques (slugs stockés en base) → libellé français. */
 export const CATEGORY_LABELS: Record<string, string> = {

@@ -1,12 +1,12 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import CrossfadeImages from "$lib/components/CrossfadeImages.svelte";
-  import EmailLink from "$lib/components/EmailLink.svelte";
-  import { BOOK_RELEASE_ABOUT, BOOK_TITLE } from "$lib/book";
+  import CrossfadeImages from "#lib/components/CrossfadeImages.svelte";
+  import EmailLink from "#lib/components/EmailLink.svelte";
+  import { BOOK_RELEASE_ABOUT, BOOK_TITLE } from "#lib/book.js";
   import type {
     ConferenceItem,
     ConferencesPayload,
-  } from "$lib/types/conference";
+  } from "#lib/types/conference.js";
 
   const conferencePhotos = ["/conference.jpg", "/conference2.jpg"];
 

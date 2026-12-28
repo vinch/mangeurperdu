@@ -1,13 +1,13 @@
 <script>
-  import HeroCarousel from "$lib/components/HeroCarousel.svelte";
-  import InstagramFeed from "$lib/components/InstagramFeed.svelte";
+  import HeroCarousel from "#lib/components/HeroCarousel.svelte";
+  import InstagramFeed from "#lib/components/InstagramFeed.svelte";
   import {
     BOOK_COVER_ALT,
     BOOK_RELEASE_MONTH,
     BOOK_RELEASE_TAGLINE,
     BOOK_SUBTITLE,
     BOOK_TITLE,
-  } from "$lib/book";
+  } from "#lib/book.js";
 
   let { data } = $props();
 

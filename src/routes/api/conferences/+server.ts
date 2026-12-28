@@ -1,6 +1,5 @@
-import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { loadConferences } from "$lib/server/conferences";
+import { loadConferences } from "#lib/server/conferences.js";
 
 export const prerender = false;
 
@@ -11,8 +10,8 @@ export const GET: RequestHandler = async () => {
     const status = payload.error.includes("Configuration Supabase")
       ? 503
       : 502;
-    return json(payload, { status });
+    return Response.json(payload, { status });
   }
 
-  return json(payload);
+  return Response.json(payload);
 };
