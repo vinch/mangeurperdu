@@ -12,6 +12,8 @@ export const BOOK_PUBLISHER = "Thierry Souccar Éditions";
 export const BOOK_PUBLISHER_URL = "https://www.thierrysouccar.com";
 export const BOOK_PUBLISHER_LOGO = "/logo-souccar.png";
 
+export const BOOK_ISBN = "9782488896450";
+/** Identifiant Amazon : le même ISBN dans son ancien format à 10 chiffres. */
 const BOOK_ASIN = "2488896454";
 const amazon = (domain: string) => `https://www.${domain}/dp/${BOOK_ASIN}/`;
 

@@ -4,6 +4,7 @@
   import {
     BOOK_AUTHOR,
     BOOK_COVER_ALT,
+    BOOK_ISBN,
     BOOK_META_DESCRIPTION,
     BOOK_PREORDER_URL,
     BOOK_PUBLISHER,
@@ -35,6 +36,7 @@
       name: BOOK_PUBLISHER,
       url: BOOK_PUBLISHER_URL,
     },
+    isbn: BOOK_ISBN,
     datePublished: BOOK_RELEASE_ISO,
     inLanguage: "fr",
     image: `${SITE_URL}/cover-flat.jpg`,
