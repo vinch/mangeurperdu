@@ -22,7 +22,7 @@ Textes, commentaires et pull requests en français. Code et base de données en 
 
 ## Commandes
 
-Ce projet utilise **npm**, pas pnpm.
+Ce projet utilise **npm**, pas pnpm, et **Node 26** (`nvm use 26`) : avec une autre version, `npm install` et `npm ci` refusent (`.npmrc`).
 
 - `npm run dev`, `npm run build`, `npm run preview`
 - `npm run additives:import -- --dry-run` montre ce qui serait publié. **Sans `--dry-run`, il écrit dans la base de production** : seulement avec l'accord de Vincent.
