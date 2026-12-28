@@ -1,7 +1,11 @@
 <script>
+  import Seo from "#lib/components/Seo.svelte";
   import HeroCarousel from "#lib/components/HeroCarousel.svelte";
   import InstagramFeed from "#lib/components/InstagramFeed.svelte";
+  import { instagramProfileUrl } from "#lib/instagram/config.js";
+  import { SITE_NAME, SITE_URL, YOUTUBE_URL } from "#lib/site.js";
   import {
+    BOOK_AUTHOR,
     BOOK_COVER_ALT,
     BOOK_RELEASE_MONTH,
     BOOK_RELEASE_TAGLINE,
@@ -57,34 +61,22 @@
   ];
 </script>
 
-<svelte:head>
-  <title>Mangeur Perdu</title>
-  <meta
-    name="description"
-    content="Livre, conférences, Rebel Food et ressources pour mieux comprendre comment on mange aujourd’hui."
-  />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://mangeurperdu.com/" />
-  <meta property="og:title" content="Mangeur Perdu" />
-  <meta
-    property="og:description"
-    content="Livre, conférences, Rebel Food et ressources pour mieux comprendre comment on mange aujourd’hui."
-  />
-  <meta property="og:image" content="https://mangeurperdu.com/social.jpg" />
-  <meta property="og:site_name" content="Mangeur Perdu" />
-  <meta property="og:locale" content="fr_FR" />
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://mangeurperdu.com/" />
-  <meta property="twitter:title" content="Mangeur Perdu" />
-  <meta
-    property="twitter:description"
-    content="Livre, conférences, Rebel Food et ressources pour mieux comprendre comment on mange aujourd’hui."
-  />
-  <meta
-    property="twitter:image"
-    content="https://mangeurperdu.com/social.jpg"
-  />
-</svelte:head>
+<Seo
+  title="Mangeur Perdu"
+  description="Livre, conférences, Rebel Food et ressources pour mieux comprendre comment on mange aujourd’hui."
+  jsonLd={{
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    inLanguage: "fr",
+    publisher: {
+      "@type": "Person",
+      name: BOOK_AUTHOR,
+      url: `${SITE_URL}/about`,
+      sameAs: [instagramProfileUrl, YOUTUBE_URL],
+    },
+  }}
+/>
 
 <div class="home">
   <HeroCarousel slides={heroSlides} />

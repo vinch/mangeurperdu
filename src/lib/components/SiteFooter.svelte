@@ -1,5 +1,6 @@
 <script lang="ts">
   import { BOOK_RELEASE_FULL } from "#lib/book.js";
+  import { YOUTUBE_URL } from "#lib/site.js";
 
   const currentYear = new Date().getFullYear();
 
@@ -53,7 +54,7 @@
           </svg>
         </a>
         <a
-          href="https://www.youtube.com/@mangeurperdu"
+          href={YOUTUBE_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="YouTube"

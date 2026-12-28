@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Seo from "#lib/components/Seo.svelte";
   import FeaturedSelectionIntro from "#lib/components/featured-selection/FeaturedSelectionIntro.svelte";
   import EmailLink from "#lib/components/EmailLink.svelte";
 
@@ -6,13 +7,10 @@
   const collabBody = `Bonjour,\n\nMarque / produit :\nCatégorie :\nPays :\nLien(s) :\n\nEn 3 lignes : pourquoi c’est une alternative solide dans une catégorie dominée par l’ultra-transformé, et en quoi la composition reste saine (NOVA 3 au maximum) :\n\nInfos utiles (ingrédients, valeurs nutritionnelles, formats, disponibilité) :\n\nMerci,`;
 </script>
 
-<svelte:head>
-  <title>Collaborations — Mangeur Perdu</title>
-  <meta
-    name="description"
-    content="Une sélection restreinte de marques dont j’ai parlé publiquement — pour de bonnes raisons, et sans posture publicitaire."
-  />
-</svelte:head>
+<Seo
+  title="Collaborations — Mangeur Perdu"
+  description="Une sélection restreinte de marques dont j’ai parlé publiquement — pour de bonnes raisons, et sans posture publicitaire."
+/>
 
 <div class="content-page collab">
   <div class="collab-layout">

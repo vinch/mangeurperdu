@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Seo from "#lib/components/Seo.svelte";
   type SourceItem = {
     id: string;
     created_at: string;
@@ -26,13 +27,10 @@
   }
 </script>
 
-<svelte:head>
-  <title>Sources — Mangeur Perdu</title>
-  <meta
-    name="description"
-    content="Articles et références cités sur le compte Instagram Mangeur Perdu."
-  />
-</svelte:head>
+<Seo
+  title="Sources — Mangeur Perdu"
+  description="Articles et références cités sur le compte Instagram Mangeur Perdu."
+/>
 
 <div class="content-page sources">
   <header class="content-head">

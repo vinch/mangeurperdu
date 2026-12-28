@@ -95,6 +95,14 @@ export async function getAdditives(
   return { items, error: null };
 }
 
+/** Numéro et date de mise à jour de chaque fiche, pour le sitemap. */
+export async function getAdditiveUpdates(
+  supabase: SupabaseClient,
+): Promise<{ rows: { e_number: string; updated_at: string }[]; error: string | null }> {
+  const { data, error } = await supabase.from("additives").select("e_number, updated_at");
+  return { rows: data ?? [], error: error?.message ?? null };
+}
+
 export async function getAdditiveByENumber(
   supabase: SupabaseClient,
   eNumber: string,

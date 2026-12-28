@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/
+Disallow: /livre/precommander
+
+Sitemap: https://mangeurperdu.com/sitemap.xml

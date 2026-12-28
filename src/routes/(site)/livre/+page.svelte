@@ -1,6 +1,8 @@
 <script>
+  import Seo from "#lib/components/Seo.svelte";
   import BookNotifyForm from "#lib/components/BookNotifyForm.svelte";
   import {
+    BOOK_AUTHOR,
     BOOK_COVER_ALT,
     BOOK_META_DESCRIPTION,
     BOOK_PREORDER_URL,
@@ -8,23 +10,37 @@
     BOOK_PUBLISHER_LOGO,
     BOOK_PUBLISHER_URL,
     BOOK_RELEASE_FULL,
+    BOOK_RELEASE_ISO,
     BOOK_RELEASE_MONTH,
     BOOK_RELEASE_SHORT,
     BOOK_SUBTITLE,
     BOOK_TITLE,
   } from "#lib/book.js";
+  import { SITE_URL } from "#lib/site.js";
 </script>
 
-<svelte:head>
-  <title>{BOOK_TITLE} — Le livre de Mangeur Perdu</title>
-  <meta name="description" content={BOOK_META_DESCRIPTION} />
-  <meta property="og:title" content="{BOOK_TITLE} — Le livre de Mangeur Perdu" />
-  <meta
-    property="og:description"
-    content="Nous n’avons jamais eu autant d’informations sur l’alimentation. Et pourtant, nous n’avons jamais été aussi perdus. {BOOK_RELEASE_FULL}."
-  />
-  <meta property="og:image" content="https://mangeurperdu.com/social-livre.jpg" />
-</svelte:head>
+<Seo
+  title="{BOOK_TITLE} — Le livre de Mangeur Perdu"
+  description={BOOK_META_DESCRIPTION}
+  shareDescription="Nous n’avons jamais eu autant d’informations sur l’alimentation. Et pourtant, nous n’avons jamais été aussi perdus. {BOOK_RELEASE_FULL}."
+  image="/social-livre.jpg"
+  type="book"
+  jsonLd={{
+    "@type": "Book",
+    name: BOOK_TITLE,
+    alternativeHeadline: BOOK_SUBTITLE,
+    author: { "@type": "Person", name: BOOK_AUTHOR, url: `${SITE_URL}/about` },
+    publisher: {
+      "@type": "Organization",
+      name: BOOK_PUBLISHER,
+      url: BOOK_PUBLISHER_URL,
+    },
+    datePublished: BOOK_RELEASE_ISO,
+    inLanguage: "fr",
+    image: `${SITE_URL}/cover-flat.jpg`,
+    url: `${SITE_URL}/livre`,
+  }}
+/>
 
 <div class="book-page">
   <section class="book-hero">

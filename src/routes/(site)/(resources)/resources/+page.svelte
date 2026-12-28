@@ -1,10 +1,11 @@
-<svelte:head>
-  <title>Ressources — Mangeur Perdu</title>
-  <meta
-    name="description"
-    content="Ressources : étude sur les graisses et huiles, base additifs, liste de courses FIFTY."
-  />
-</svelte:head>
+<script lang="ts">
+  import Seo from "#lib/components/Seo.svelte";
+</script>
+
+<Seo
+  title="Ressources — Mangeur Perdu"
+  description="Ressources : étude sur les graisses et huiles, base additifs, liste de courses FIFTY."
+/>
 
 <div class="resources">
   <header class="content-head">
