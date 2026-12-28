@@ -1,17 +1,19 @@
 export const BOOK_TITLE = "L’homme qui ne savait plus manger";
 export const BOOK_SUBTITLE = "Comment nous avons perdu notre bon sens alimentaire";
 export const BOOK_AUTHOR = "Vincent Battaglia";
-export const BOOK_RELEASE_ISO = "2027-03";
+export const BOOK_RELEASE_ISO = "2027-03-04";
+const formatRelease = (options: Intl.DateTimeFormatOptions) =>
+  new Date(BOOK_RELEASE_ISO).toLocaleDateString("fr-FR", { ...options, timeZone: "UTC" });
 /** « mars 2027 » */
-export const BOOK_RELEASE_MONTH = new Date(BOOK_RELEASE_ISO).toLocaleDateString("fr-FR", {
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
+export const BOOK_RELEASE_MONTH = formatRelease({ month: "long", year: "numeric" });
+/** « 4 mars 2027 » */
+export const BOOK_RELEASE_DATE = formatRelease({ dateStyle: "long" });
 export const BOOK_PUBLISHER = "Thierry Souccar Éditions";
 export const BOOK_PUBLISHER_URL = "https://www.thierrysouccar.com";
 export const BOOK_PUBLISHER_LOGO = "/logo-souccar.png";
 
+export const BOOK_ISBN = "9782488896450";
+/** Identifiant Amazon : le même ISBN dans son ancien format à 10 chiffres. */
 const BOOK_ASIN = "2488896454";
 const amazon = (domain: string) => `https://www.${domain}/dp/${BOOK_ASIN}/`;
 
