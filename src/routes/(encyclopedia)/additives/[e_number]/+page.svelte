@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Seo from "#lib/components/Seo.svelte";
   import CategoryBadge from "#lib/components/additives/CategoryBadge.svelte";
   import RiskBadge from "#lib/components/additives/RiskBadge.svelte";
   import { categoryLabel, languageLabel, originLabel } from "#lib/additives/labels.js";
@@ -77,10 +78,10 @@
   );
 </script>
 
-<svelte:head>
-  <title>{additive.e_number} {title} — additif alimentaire — Mangeur Perdu</title>
-  <meta name="description" content={metaDescription} />
-</svelte:head>
+<Seo
+  title="{additive.e_number} {title} — additif alimentaire — Mangeur Perdu"
+  description={metaDescription}
+/>
 
 <div class="detail">
   <p class="back">

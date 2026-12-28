@@ -1,17 +1,21 @@
 <script lang="ts">
+  import Seo from "#lib/components/Seo.svelte";
   import EmailLink from "#lib/components/EmailLink.svelte";
-  import { BOOK_RELEASE_ABOUT, BOOK_TITLE } from "#lib/book.js";
+  import {
+    BOOK_AUTHOR,
+    BOOK_PUBLISHER,
+    BOOK_RELEASE_ABOUT,
+    BOOK_RELEASE_MONTH,
+    BOOK_TITLE,
+  } from "#lib/book.js";
 
   const contactSubject = "Contact — Mangeur Perdu";
 </script>
 
-<svelte:head>
-  <title>À propos — Mangeur Perdu</title>
-  <meta
-    name="description"
-    content="Vincent Battaglia : informaticien de formation, entrepreneur tech, auteur de « L’homme qui ne savait plus manger » (mars 2027, Thierry Souccar Éditions)."
-  />
-</svelte:head>
+<Seo
+  title="À propos — Mangeur Perdu"
+  description="{BOOK_AUTHOR} : informaticien de formation, entrepreneur tech, auteur de « {BOOK_TITLE} » ({BOOK_RELEASE_MONTH}, {BOOK_PUBLISHER})."
+/>
 
 <div class="about-page">
   <section class="about-hero" aria-label="Présentation">

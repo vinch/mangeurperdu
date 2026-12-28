@@ -1,30 +1,22 @@
 import type { PageServerLoad } from "./$types";
 import { getSupabaseServer } from "#lib/server/supabase.js";
 import { getAdditives } from "#lib/server/additives.js";
-import { categoryLabel, isRiskLevel } from "#lib/additives/labels.js";
+import { categoryLabel } from "#lib/additives/labels.js";
 
 export const prerender = false;
 
-export const load: PageServerLoad = async ({ url, setHeaders }) => {
-  const search = url.searchParams.get("q")?.trim() ?? "";
-  const category = url.searchParams.get("category")?.trim() ?? "";
-  const riskParam = url.searchParams.get("risk")?.trim() ?? "";
-  const risk = isRiskLevel(riskParam) ? riskParam : "";
-
+export const load: PageServerLoad = async ({ setHeaders }) => {
   const supabase = getSupabaseServer();
   if (!supabase) {
     return {
       items: [],
       categories: [],
-      search,
-      category,
-      risk,
       loadError:
         "Configuration Supabase manquante (SUPABASE_URL / SUPABASE_ANON_KEY).",
     };
   }
 
-  // Toute la liste est chargée : les filtres s'appliquent ensuite dans la page,
+  // Toute la liste est chargée : les filtres (lus dans l'adresse) s'appliquent dans la page,
   // instantanément côté client et aussi au rendu serveur (sans JS).
   const { items, error } = await getAdditives(supabase);
 
@@ -41,9 +33,6 @@ export const load: PageServerLoad = async ({ url, setHeaders }) => {
   return {
     items,
     categories,
-    search,
-    category,
-    risk,
     loadError: error ? "Impossible de charger les additifs pour le moment." : null,
   };
 };

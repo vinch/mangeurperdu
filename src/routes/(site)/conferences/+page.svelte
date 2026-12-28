@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Seo from "#lib/components/Seo.svelte";
   import { onMount } from "svelte";
   import CrossfadeImages from "#lib/components/CrossfadeImages.svelte";
   import EmailLink from "#lib/components/EmailLink.svelte";
@@ -151,13 +152,10 @@ Merci !`;
   }
 </script>
 
-<svelte:head>
-  <title>Conférences — Mangeur Perdu</title>
-  <meta
-    name="description"
-    content="Dates de conférences à venir. Organisateurs : demande d’intervention par email."
-  />
-</svelte:head>
+<Seo
+  title="Conférences — Mangeur Perdu"
+  description="Dates de conférences à venir. Organisateurs : demande d’intervention par email."
+/>
 
 <div class="conf-page">
   <section class="conf-hero">

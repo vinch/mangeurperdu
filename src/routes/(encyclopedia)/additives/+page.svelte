@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Seo from "#lib/components/Seo.svelte";
   import { untrack } from "svelte";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
@@ -7,6 +8,7 @@
   import { filterAdditives } from "#lib/additives/filter.js";
   import {
     categoryLabel,
+    isRiskLevel,
     RISK_LEVELS,
     RISK_LONG_LABELS,
     RISK_SHORT_LABELS,
@@ -15,17 +17,32 @@
 
   let { data }: { data: AdditivesListingPageData } = $props();
 
-  // Pilotés par les champs ; réinitialisés depuis l'URL à chaque vraie
-  // navigation (goto « shallow » ne relance pas le load, donc pas de boucle).
-  let search = $state(untrack(() => data.search));
-  let category = $state(untrack(() => data.category));
-  let risk = $state<RiskLevel | "">(untrack(() => data.risk));
+  /**
+   * L'adresse affichée. page.url garde celle de la dernière vraie navigation :
+   * celle que syncUrl a mise dans la barre est dans page.shallow.
+   */
+  const shownUrl = () => page.shallow?.url ?? page.url;
 
-  $effect.pre(() => {
-    search = data.search;
-    category = data.category;
-    risk = data.risk;
+  function filtersFromUrl() {
+    const params = shownUrl().searchParams;
+    const level = params.get("risk")?.trim() ?? "";
+    return {
+      search: params.get("q")?.trim() ?? "",
+      category: params.get("category")?.trim() ?? "",
+      risk: isRiskLevel(level) ? level : ("" as const),
+    };
+  }
+
+  // Pilotés par les champs ; relus depuis l'adresse à chaque vraie navigation,
+  // jamais quand syncUrl la change (cela effacerait l'espace en cours de frappe).
+  const fromUrl = $derived.by(() => {
+    void page.url;
+    void data;
+    return untrack(filtersFromUrl);
   });
+  let search = $derived(fromUrl.search);
+  let category = $derived(fromUrl.category);
+  let risk = $derived<RiskLevel | "">(fromUrl.risk);
 
   const filtered = $derived(filterAdditives(data.items, { search, category, risk }));
 
@@ -43,7 +60,7 @@
   const hasFilters = $derived(Boolean(search.trim() || category || risk));
 
   function syncUrl() {
-    const url = new URL(page.url.href);
+    const url = new URL(shownUrl().href);
     const params: [string, string][] = [
       ["q", search.trim()],
       ["category", category],
@@ -53,7 +70,7 @@
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
-    if (url.search !== page.url.search) {
+    if (url.search !== shownUrl().search) {
       void goto(url, { shallow: true, replace: true });
     }
   }
@@ -73,13 +90,10 @@
   }
 </script>
 
-<svelte:head>
-  <title>Encyclopédie des additifs alimentaires (numéros E) — Mangeur Perdu</title>
-  <meta
-    name="description"
-    content="Les {data.items.length} additifs alimentaires autorisés en Europe (numéros E) : noms, rôle, aliments concernés et évaluation éditoriale des risques par Mangeur Perdu."
-  />
-</svelte:head>
+<Seo
+  title="Encyclopédie des additifs alimentaires (numéros E) — Mangeur Perdu"
+  description="Les {data.items.length} additifs alimentaires autorisés en Europe (numéros E) : noms, rôle, aliments concernés et évaluation éditoriale des risques par Mangeur Perdu."
+/>
 
 <div>
   <section class="hero" aria-labelledby="hero-title">

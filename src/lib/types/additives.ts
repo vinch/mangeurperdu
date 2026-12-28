@@ -67,9 +67,6 @@ export type AdditiveStudy = {
 export type AdditivesListingPageData = {
   items: AdditiveListItem[];
   categories: string[];
-  search: string;
-  category: string;
-  risk: RiskLevel | "";
   loadError: string | null;
 };
 

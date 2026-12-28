@@ -158,9 +158,7 @@
       main.site-main
         a:not(.btn-dark-lg):not(.btn-dark-sm):not(.btn-light-lg):not(
           .btn-light-sm
-        ):not(.cta):not(.cta-secondary):not(.brand):not(.row):not(
-          .back-link
-        ):not(.primary):not(.place-link):not(.instagram-handle):not(.post-card):not(.text-link)
+        ):not(.cta):not(.cta-secondary):not(.brand):not(.row):not(.primary):not(.place-link):not(.instagram-handle):not(.post-card):not(.text-link)
     ) {
     color: var(--mp-link);
     text-decoration: underline;
@@ -177,9 +175,7 @@
       main.site-main
         a:not(.btn-dark-lg):not(.btn-dark-sm):not(.btn-light-lg):not(
           .btn-light-sm
-        ):not(.cta):not(.cta-secondary):not(.brand):not(.row):not(
-          .back-link
-        ):not(.primary):not(.place-link):not(.instagram-handle):not(.post-card):not(.text-link):hover
+        ):not(.cta):not(.cta-secondary):not(.brand):not(.row):not(.primary):not(.place-link):not(.instagram-handle):not(.post-card):not(.text-link):hover
     ) {
     color: var(--mp-link-hover);
     text-decoration-color: var(--mp-link);
@@ -189,9 +185,7 @@
       main.site-main
         a:not(.btn-dark-lg):not(.btn-dark-sm):not(.btn-light-lg):not(
           .btn-light-sm
-        ):not(.cta):not(.cta-secondary):not(.brand):not(.row):not(
-          .back-link
-        ):not(.primary):not(.place-link):not(.instagram-handle):not(.post-card):not(.text-link):visited
+        ):not(.cta):not(.cta-secondary):not(.brand):not(.row):not(.primary):not(.place-link):not(.instagram-handle):not(.post-card):not(.text-link):visited
     ) {
     color: var(--mp-link);
   }

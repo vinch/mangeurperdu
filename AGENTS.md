@@ -8,6 +8,7 @@ Ce qui le rendrait inutile : une information de santé fausse, une source invent
 
 - `src/routes/(site)` : les pages du site. `(encyclopedia)` : les additifs. `(huiles)` : `/fat`. Chaque groupe a son en-tête et son pied de page.
 - `src/lib/book.ts` : tout ce qui concerne le livre (titre, date, éditeur, Amazon par pays). Ne jamais le réécrire ailleurs.
+- `src/lib/components/Seo.svelte` : titre, description, adresse canonique et balises de partage de chaque page. Une nouvelle page l'utilise ; elle entre d'elle-même dans le sitemap.
 - `src/lib/server` : lecture de Supabase et du flux Instagram, côté serveur seulement.
 - `src/env.ts` : les variables d'environnement. Toutes facultatives : sans elles, la page affiche un message au lieu de tomber.
 - `content/additives.json` : le contenu des additifs, publié dans Supabase par `scripts/additives/import.mjs`.

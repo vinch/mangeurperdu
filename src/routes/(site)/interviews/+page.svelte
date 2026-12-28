@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Seo from "#lib/components/Seo.svelte";
+  import { YOUTUBE_URL } from "#lib/site.js";
   type Interview = {
     id: string;
     title: string;
@@ -39,13 +41,10 @@
   }
 </script>
 
-<svelte:head>
-  <title>Interviews — Mangeur Perdu</title>
-  <meta
-    name="description"
-    content="Interviews et passages vidéo de Vincent Battaglia (Mangeur Perdu) sur YouTube."
-  />
-</svelte:head>
+<Seo
+  title="Interviews — Mangeur Perdu"
+  description="Interviews et passages vidéo de Vincent Battaglia (Mangeur Perdu) sur YouTube."
+/>
 
 <div class="content-page interviews">
   <header class="content-head">
@@ -95,7 +94,7 @@
   <p class="channel">
     D’autres vidéos sur
     <a
-      href="https://www.youtube.com/@mangeurperdu"
+      href={YOUTUBE_URL}
       target="_blank"
       rel="noopener noreferrer">youtube.com/@mangeurperdu</a
     >.

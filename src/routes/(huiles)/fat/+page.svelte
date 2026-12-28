@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Seo from "#lib/components/Seo.svelte";
   import {
     WEIGHTINGS_BY_USAGE,
     DETAIL_BY_USAGE,
@@ -108,21 +109,11 @@
   }
 </script>
 
-<svelte:head>
-  <title>Méthode de classement des huiles et graisses — Mangeur Perdu</title>
-  <meta
-    name="description"
-    content="Méthode de classement des huiles et graisses par usage : cru, cuisson douce, cuisson haute. Scores, pondérations et tableaux détaillés."
-  />
-  <meta
-    property="og:title"
-    content="Méthode de classement des huiles et graisses — Mangeur Perdu"
-  />
-  <meta
-    property="og:description"
-    content="Méthode de classement des huiles et graisses par usage : cru, cuisson douce, cuisson haute."
-  />
-</svelte:head>
+<Seo
+  title="Méthode de classement des huiles et graisses — Mangeur Perdu"
+  description="Méthode de classement des huiles et graisses par usage : cru, cuisson douce, cuisson haute. Scores, pondérations et tableaux détaillés."
+  shareDescription="Méthode de classement des huiles et graisses par usage : cru, cuisson douce, cuisson haute."
+/>
 
 <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
